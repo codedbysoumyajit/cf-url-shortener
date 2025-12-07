@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-url-shortener",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-21",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ADMIN_USER": "your_username_here",
+    "ADMIN_PASS_HASH": "your_sha256_hash_here"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "LINKS_KV",
+      "id": "your_links_kv_id_here",
+      "remote": true
+    },
+    {
+      "binding": "SESSIONS_KV",
+      "id": "your_sessions_kv_id_here",
+      "remote": true
+    }
+  ]
+}
